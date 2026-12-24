@@ -104,7 +104,7 @@ Each run's log starts with the settings used (model, step limit, rules, tools), 
 
 ## How this was built
 
-I wrote and ran the harness step by step on my own PC, with Claude (Anthropic) explaining each part. Claude also wrote parts of the code, including the second version of `agent.py` and `grade.py`, and computed the reference answers. All runs and results are from my machine.
+I wrote and ran the harness step by step on my own PC, with Claude (Anthropic) explaining each part. Claude also wrote parts of the code. All runs and results are from my machine.
 
 ## Next
 
