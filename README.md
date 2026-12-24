@@ -39,7 +39,7 @@ Every correct answer was computed from the files with code, not written from mem
 3. The harness runs the tool and hands back the result, labelled as data, not instructions.
 4. Repeat until it answers, with two stops: a 6-step limit, and a stop if it asks for the exact same thing twice.
 
-If the model replies with only a plan ("Let me check the columns..."), the harness tells it to go ahead and call the tool.
+If the model replies with nothing at all, the harness asks again. If it replies with only a plan ("Let me check the columns..."), the harness tells it to go ahead and call the tool.
 
 ## Results so far (qwen3:8b, one run each)
 
@@ -47,6 +47,7 @@ If the model replies with only a plan ("Let me check the columns..."), the harne
 |---|---|---|---|
 | v0 | read_file + run_python | 3 / 25 | The crude oil file was missing in this run, and two maintenance answers were impossible (see Lessons). |
 | v1 | + search_file, more rules | 3 / 25 | All files present. |
+| v2 | same as v1, with logging | 3 / 25 | Same 3 tasks passed as v1; all 22 failures failed again. One answer came back empty (x1). |
 
 How the 22 failures in v1 break down:
 

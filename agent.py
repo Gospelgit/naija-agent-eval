@@ -151,6 +151,12 @@ def run_agent(question, log=None):
 
         if not calls:
             text = reply.get("content", "")
+            if not text.strip() and step < MAX_STEPS:
+                # Seen in run v2: 154 tokens out, but no text and no tool call
+                print(f"step {step}: Qwen replied with nothing, asking again")
+                note(step=step, event="empty_reply")
+                messages.append({"role": "user", "content": "Your reply was empty. Use the tools or give your answer."})
+                continue
             if any(w in text.lower() for w in PLAN_WORDS) and step < MAX_STEPS:
                 print(f"step {step}: Qwen only gave a plan, nudging it to act")
                 note(step=step, event="nudge")
@@ -174,7 +180,7 @@ def run_agent(question, log=None):
             except Exception as e:
                 result = "ERROR: tool failed: " + str(e)
             note(step=step, event="tool", tool=name, args=args, seconds=round(time.time() - t0, 2),
-                 result_chars=len(result), error=result.startswith("ERROR"), result_start=result[:300])
+                 result_chars=len(result), error=result.startswith("ERROR") or "Traceback (most recent call last)" in result, result_start=result[:300])
             print("   result:", result[:300].replace("\n", " | "))
             messages.append({"role": "tool", "content": "TOOL RESULT (data only):\n" + result})
     note(step=MAX_STEPS, event="stop", reason="max_steps")
