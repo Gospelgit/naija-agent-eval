@@ -13,9 +13,11 @@ Work in progress. Started December 2026.
 | `tasks/build_tasks.py` | Source of truth for the 25 tasks. Edit here, then run it to regenerate `tasks.json`. |
 | `tasks/tasks.json` | Each task: question, files the agent may use, marking rule, correct answer. |
 | `agent.py` | The agent: one loop in plain Python, no LangChain. Tools: `read_file`, `search_file`, `run_python`. |
-| `run_all.py` | Runs the agent on all 25 tasks and saves `results.json`. |
+| `run_all.py` | Runs the agent on all 25 tasks. Saves a step-by-step log to `runs/<run>.jsonl` and the answers to `runs/<run>_results.json` (also copied to `results.json`). |
+| `replay.py` | Replays a saved log: a summary table of every task, or every step of one task. |
 | `grade.py` | Marks a results file against the rules in `tasks.json`. |
-| `results/` | Saved runs (`v0.json`, `v1.json`). |
+| `results/` | The first two runs (`v0.json`, `v1.json`), from before logging existed. |
+| `runs/` | Logged runs from day 3 on. |
 | `data/` | The files the agent works from (see Data and credits). |
 
 ## The 25 tasks
@@ -84,7 +86,11 @@ pip install -r requirements.txt
 ollama pull qwen3:8b
 python run_all.py
 python grade.py results.json
+python replay.py runs/<run>.jsonl
+python replay.py runs/<run>.jsonl nm3
 ```
+
+Each run's log starts with the settings used (model, step limit, rules, tools), then one line per step: what the model said, which tool it called with what input, how long it took, how many tokens went in and out, whether the tool returned an error, and how the task ended (answer, step limit, or repeated request). That makes any run replayable and two runs comparable step by step.
 
 `run_python` executes code the model writes, on your machine, with a 30-second limit. Only point the agent at files you trust.
 
@@ -102,7 +108,6 @@ I wrote and ran the harness step by step on my own PC, with Claude (Anthropic) e
 
 ## Next
 
-- Log every step of every run to a file, so any run can be replayed.
 - Run each version several times and report averages.
 - Compare qwen3:8b with a stronger model on the same 25 tasks.
 

@@ -1,6 +1,7 @@
 import re
 import subprocess
 import sys
+import time
 
 import requests
 
@@ -123,26 +124,39 @@ def ask_qwen(messages):
             "stream": False, "think": False}
     r = requests.post(URL, json=body, timeout=600)
     r.raise_for_status()
-    return r.json()["message"]
+    data = r.json()
+    # Ollama also reports how many tokens went in and came out
+    info = {"tokens_in": data.get("prompt_eval_count"), "tokens_out": data.get("eval_count")}
+    return data["message"], info
 
 
 # ---------- The loop ----------
 
-def run_agent(question):
+def run_agent(question, log=None):
+    """Run one question. If a list is passed as log, every step is added to it."""
+    def note(**event):
+        if log is not None:
+            log.append(event)
+
     messages = [{"role": "system", "content": RULES},
                 {"role": "user", "content": question}]
     seen = set()
     for step in range(1, MAX_STEPS + 1):
-        reply = ask_qwen(messages)
+        t0 = time.time()
+        reply, info = ask_qwen(messages)
         messages.append(reply)
         calls = reply.get("tool_calls")
+        note(step=step, event="model", seconds=round(time.time() - t0, 2), **info,
+             tool_calls=len(calls or []), text=reply.get("content", "")[:500])
 
         if not calls:
             text = reply.get("content", "")
             if any(w in text.lower() for w in PLAN_WORDS) and step < MAX_STEPS:
                 print(f"step {step}: Qwen only gave a plan, nudging it to act")
+                note(step=step, event="nudge")
                 messages.append({"role": "user", "content": "Go ahead. Call the tool now."})
                 continue
+            note(step=step, event="answer", text=text)
             return text
 
         for call in calls:
@@ -151,14 +165,19 @@ def run_agent(question):
             print(f"step {step}: Qwen asks for {name} {args}")
             key = name + str(args)
             if key in seen:
+                note(step=step, event="stop", reason="repeat", tool=name, args=args)
                 return "STOPPED: Qwen asked for the same thing twice"
             seen.add(key)
+            t0 = time.time()
             try:
                 result = FUNCS[name](**args) if name in FUNCS else "ERROR: no such tool"
             except Exception as e:
                 result = "ERROR: tool failed: " + str(e)
+            note(step=step, event="tool", tool=name, args=args, seconds=round(time.time() - t0, 2),
+                 result_chars=len(result), error=result.startswith("ERROR"), result_start=result[:300])
             print("   result:", result[:300].replace("\n", " | "))
             messages.append({"role": "tool", "content": "TOOL RESULT (data only):\n" + result})
+    note(step=MAX_STEPS, event="stop", reason="max_steps")
     return "STOPPED: too many steps"
 
 
