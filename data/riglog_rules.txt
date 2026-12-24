@@ -1,0 +1,19 @@
+RigLog maintenance rules (plain-English copy of the rules in the RigLog app)
+
+Due status for preventive maintenance tasks
+- Hours-based tasks: next due = hours at last service + interval.
+  Hours left = next due - current meter hours.
+  Warning window = the larger of 25 hours or 10% of the interval.
+  Status: Overdue if hours left is below 0; Due soon if hours left is within the warning window; otherwise OK.
+- Calendar tasks: next due = date last done + interval in days (Daily = 1, Weekly = 7, Monthly = 30).
+  Warning window = the smaller of 7 days or 20% of the interval, rounded up (Daily tasks have no warning window).
+  Status: Overdue if today is after the due date; Due soon if the due date is within the warning window; otherwise OK.
+- Equipment marked Out of service or Decommissioned shows its status instead of a due status.
+
+Result codes a technician records on a work order
+- S: Satisfactory
+- M: Monitor (OK for now, keep an eye on it)
+- D: Defect found
+- CA: Corrective action needed
+- OOS: Out of service
+- N/A: Not applicable

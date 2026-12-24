@@ -1,0 +1,99 @@
+{
+  "dataset_name": "Nigeria Machinery Usage and Failures Dataset",
+  "version": "1.0",
+  "created": "2026-04-30",
+  "record_count": 89,
+  "codebooks": {
+    "sector_code": {
+      "1": "Industrial Machinery / Manufacturing",
+      "2": "Oil and Gas / Petroleum"
+    },
+    "subsector_code": {
+      "1": "General Manufacturing",
+      "2": "Port Harcourt Refinery",
+      "3": "Warri Refinery",
+      "4": "Kaduna Refinery",
+      "5": "Upstream / Gas Flaring",
+      "6": "Crude Oil Production"
+    },
+    "indicator_code": {
+      "1": "Capacity Utilization Rate",
+      "2": "Capacity Utilization Change (QoQ)",
+      "3": "Production Volume Change (QoQ)",
+      "4": "Real Manufacturing Output Change (YoY)",
+      "5": "Average Daily Electricity Supply to Industries",
+      "6": "Expenditure on Alternative Energy Sources",
+      "7": "Energy Share of Total Production Cost",
+      "8": "Commercial Bank Lending Rate to Manufacturers",
+      "9": "Total Finance Costs",
+      "10": "Refinery Capacity Utilization Rate",
+      "11": "Refinery Maintenance / Debt Cost",
+      "12": "Rehabilitation / Turnaround Maintenance Spend",
+      "13": "Refinery Shutdown Event (binary: 1=shutdown occurred)",
+      "14": "Reported Operating Capacity at Restart",
+      "15": "Equipment Failure Share of Operational Expenses",
+      "16": "Average Unplanned Downtime per Year",
+      "17": "Annual Cost of Unplanned Downtime",
+      "18": "Cost of 3.65 Days Downtime",
+      "19": "Upstream Incidents Recorded",
+      "20": "Natural Gas Flared",
+      "21": "Downtime Reduction via Predictive Maintenance",
+      "22": "Human Error Share of Downtime Causes",
+      "23": "Companies with No Equipment Condition Visibility",
+      "24": "Jobs Added in Manufacturing",
+      "25": "Jobs Lost in Manufacturing",
+      "26": "Manufacturing Sector Share of GDP",
+      "27": "Average Daily Crude Oil Production",
+      "28": "Oil Sector GDP Growth Rate"
+    },
+    "period_code": {
+      "0": "Annual",
+      "1": "Q1",
+      "2": "Q2",
+      "3": "H1",
+      "4": "H2",
+      "5": "Q4",
+      "6": "Multi-year (see year field for start year)"
+    },
+    "unit_code": {
+      "1": "Percentage (%)",
+      "2": "Percentage Change (%)",
+      "3": "Hours per Day",
+      "4": "Billion NGN",
+      "5": "Million USD",
+      "6": "Binary (0=No, 1=Yes)",
+      "7": "Days per Year",
+      "8": "Count",
+      "9": "Billion Cubic Feet (BCF)",
+      "10": "Number of Jobs",
+      "11": "Million Barrels per Day (mbpd)"
+    },
+    "source_code": {
+      "1": "Central Bank of Nigeria (CBN) / CEIC Data",
+      "2": "Manufacturers Association of Nigeria (MAN) Economic Reviews",
+      "3": "Columbia Center on Sustainable Investment / CCSI Nigeria Case Study",
+      "4": "University of Dundee - Petroleum Refineries in Nigeria (2022)",
+      "5": "Africa Oil & Gas Report / Industry Analysis",
+      "6": "Caladium Consulting - Nigeria Oil & Gas 2024 Report",
+      "7": "NNPC Financial Statements / Punch / TV360",
+      "8": "Nairametrics / BusinessPost Nigeria",
+      "9": "World Journal of Advanced Research and Reviews (WJARR 2025) / Groundup.ai",
+      "10": "NUPRC Annual Report 2023",
+      "11": "U.S. Energy Information Administration (EIA) Nigeria Brief 2025",
+      "12": "Vanson Bourne / ServiceMax Industry Study",
+      "13": "BusinessDay Nigeria / National Bureau of Statistics (NBS)"
+    }
+  },
+  "column_descriptions": {
+    "id": "Unique record identifier",
+    "year": "Year of observation",
+    "period_code": "Time period within year (see codebook)",
+    "sector_code": "Industry sector (see codebook)",
+    "subsector_code": "Sub-sector or specific facility (see codebook)",
+    "indicator_code": "Metric being measured (see codebook)",
+    "value": "Numeric value of the indicator",
+    "value_change_pct": "Percentage change (used where value is a rate of change)",
+    "unit_code": "Unit of measurement (see codebook)",
+    "source_code": "Data source (see codebook)"
+  }
+}

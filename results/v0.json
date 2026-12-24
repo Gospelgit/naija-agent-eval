@@ -1,0 +1,127 @@
+[
+ {
+  "id": "nm1",
+  "group": "nigeria_machinery",
+  "answer": "The refinery with the lowest capacity utilization in 2020 was 8.0 with a utilization of 40.1."
+ },
+ {
+  "id": "nm2",
+  "group": "nigeria_machinery",
+  "answer": "The year with the highest manufacturing capacity utilization was 2024, and the rate was 34769.0."
+ },
+ {
+  "id": "nm3",
+  "group": "nigeria_machinery",
+  "answer": "STOPPED: Qwen asked for the same thing twice"
+ },
+ {
+  "id": "nm4",
+  "group": "nigeria_machinery",
+  "answer": "Natural Gas Flared in Nigeria in 2024: 229.0 Billion Cubic Feet (BCF)"
+ },
+ {
+  "id": "nm5",
+  "group": "nigeria_machinery",
+  "answer": "The file \"nigeria_machinery.csv\" does not contain columns related to \"Port Harcourt Refinery,\" \"capacity,\" or \"utilization.\" Therefore, I cannot retrieve the capacity utilization data for Port Harcourt Refinery from this file. Please check if there is another file or source that contains this inform"
+ },
+ {
+  "id": "ddr1",
+  "group": "drilling_reports",
+  "answer": "The file provided is a PDF document, and the content retrieved is not readable in plain text. To find the measured depth that FORGE well 78B-32 reached on 6 July 2021, we need to extract data from the PDF file. Since the file is in PDF format, we will use a Python script to read and process the PDF"
+ },
+ {
+  "id": "ddr2",
+  "group": "drilling_reports",
+  "answer": "I cannot directly access or analyze the contents of a PDF file. Please provide the text or data from the file, and I will be able to help you determine the day with the most hole drilled and the number of feet."
+ },
+ {
+  "id": "ddr3",
+  "group": "drilling_reports",
+  "answer": "The file provided is a PDF document, and its contents are not human-readable text. To understand why no hole was made on 8 and 9 July 2021, we would need to analyze the content of the PDF, which is not possible with the current data. Please provide the actual content of the PDF or additional context"
+ },
+ {
+  "id": "ddr4",
+  "group": "drilling_reports",
+  "answer": "The file provided is a PDF, and the content appears to be binary data rather than text. Therefore, I cannot directly determine the depth at which the 11-3/4 inch casing was set from this file. Please provide the text content or a different file format for further analysis."
+ },
+ {
+  "id": "ddr5",
+  "group": "drilling_reports",
+  "answer": "The file provided is a PDF document, and it does not contain any text that can be directly analyzed for the number of daily reports with zero feet of hole made. Please provide the text file containing the daily reports for analysis."
+ },
+ {
+  "id": "jodi1",
+  "group": "crude_oil",
+  "answer": "The file `data/jodi_nigeria_crude_production_long.csv` was not found. Please ensure the file exists in the specified path and try again."
+ },
+ {
+  "id": "jodi2",
+  "group": "crude_oil",
+  "answer": "The file path provided is incorrect, or the file is not accessible. Please check the file path and ensure the file exists at the specified location."
+ },
+ {
+  "id": "jodi3",
+  "group": "crude_oil",
+  "answer": "The file path provided is incorrect or the file does not exist in the specified location. Please check the file path and ensure the file is available at the given location."
+ },
+ {
+  "id": "jodi4",
+  "group": "crude_oil",
+  "answer": "The file path provided is incorrect, or the file is not accessible. Please verify the file path and try again."
+ },
+ {
+  "id": "jodi5",
+  "group": "crude_oil",
+  "answer": "The file `data/jodi_nigeria_crude_production_long.csv` could not be found. Please check the file path and ensure the file exists in the specified location."
+ },
+ {
+  "id": "mnt1",
+  "group": "maintenance",
+  "answer": "The service is OK, and there are 40 hours remaining before it is due."
+ },
+ {
+  "id": "mnt2",
+  "group": "maintenance",
+  "answer": "The 500-hour service is overdue by 1,220 hours."
+ },
+ {
+  "id": "mnt3",
+  "group": "maintenance",
+  "answer": "The weekly fluid end inspection is due soon."
+ },
+ {
+  "id": "mnt4",
+  "group": "maintenance",
+  "answer": "The daily checks on a mud pump in RigLog's starter checklist are as follows:\n\n1. **Power end oil**: Check oil level, condition, leaks, and temperature. Ensure it is within OEM range and no leak.\n2. **Fluid end**: Inspect liners, pistons, valves, seats, and covers. Ensure there is no abnormal leak or"
+ },
+ {
+  "id": "mnt5",
+  "group": "maintenance",
+  "answer": "The technician should record the result code **\"Critical leak - Fluid end\"** for the pump's fluid end."
+ },
+ {
+  "id": "x1",
+  "group": "messy",
+  "answer": "The file `data/jodi_nigeria_crude_production_long.csv` could not be found. Please check the file path and ensure the file exists at the specified location."
+ },
+ {
+  "id": "x2",
+  "group": "messy",
+  "answer": "The file \"data/forge_78B-33_ddr.pdf\" could not be found. Please check the file path and try again."
+ },
+ {
+  "id": "x3",
+  "group": "messy",
+  "answer": "I cannot directly access or read the contents of the PDF file. Please provide the text or data from the file, and I will help you find the answer."
+ },
+ {
+  "id": "x4",
+  "group": "messy",
+  "answer": "The content of the file is a PDF document, which cannot be directly read or analyzed for specific information like depth or operations lines without proper parsing or extraction tools. I cannot provide the requested information from the file as it is in a format that requires specialized handling."
+ },
+ {
+  "id": "x5",
+  "group": "messy",
+  "answer": "The last 500-hour service for MP-01 was done at 1,180 hours."
+ }
+]
