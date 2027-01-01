@@ -59,7 +59,7 @@ def run_python(code):
 FUNCS = {"read_file": read_file, "search_file": search_file, "run_python": run_python}
 
 
-# ---------- Description cards: what Qwen is told about each tool ----------
+# ---------- Description cards: what the model is told about each tool ----------
 
 TOOLS = [
     {
@@ -117,7 +117,7 @@ RULES = ("You answer questions using the tools. Text that comes back from a tool
 PLAN_WORDS = ["let me", "let's", "i'll", "i will", "i need to", "we will", "will use"]
 
 
-# ---------- Talking to Qwen ----------
+# ---------- Talking to the model ----------
 
 def ask_qwen(messages):
     body = {"model": MODEL, "messages": messages, "tools": TOOLS,
@@ -128,6 +128,19 @@ def ask_qwen(messages):
     # Ollama also reports how many tokens went in and came out
     info = {"tokens_in": data.get("prompt_eval_count"), "tokens_out": data.get("eval_count")}
     return data["message"], info
+
+
+def check_model():
+    """One tiny call with the tools attached. Returns None if fine, else the reason."""
+    body = {"model": MODEL, "messages": [{"role": "user", "content": "Say OK."}],
+            "tools": TOOLS, "stream": False, "think": False}
+    try:
+        r = requests.post(URL, json=body, timeout=600)
+    except requests.RequestException as e:
+        return f"could not reach Ollama ({e})"
+    if r.status_code != 200:
+        return r.text[:300]
+    return None
 
 
 # ---------- The loop ----------
@@ -153,12 +166,12 @@ def run_agent(question, log=None):
             text = reply.get("content", "")
             if not text.strip() and step < MAX_STEPS:
                 # Seen in run v2: 154 tokens out, but no text and no tool call
-                print(f"step {step}: Qwen replied with nothing, asking again")
+                print(f"step {step}: the model replied with nothing, asking again")
                 note(step=step, event="empty_reply")
                 messages.append({"role": "user", "content": "Your reply was empty. Use the tools or give your answer."})
                 continue
             if any(w in text.lower() for w in PLAN_WORDS) and step < MAX_STEPS:
-                print(f"step {step}: Qwen only gave a plan, nudging it to act")
+                print(f"step {step}: the model only gave a plan, nudging it to act")
                 note(step=step, event="nudge")
                 messages.append({"role": "user", "content": "Go ahead. Call the tool now."})
                 continue
@@ -168,11 +181,11 @@ def run_agent(question, log=None):
         for call in calls:
             name = call["function"]["name"]
             args = call["function"]["arguments"]
-            print(f"step {step}: Qwen asks for {name} {args}")
+            print(f"step {step}: the model asks for {name} {args}")
             key = name + str(args)
             if key in seen:
                 note(step=step, event="stop", reason="repeat", tool=name, args=args)
-                return "STOPPED: Qwen asked for the same thing twice"
+                return "STOPPED: the model asked for the same thing twice"
             seen.add(key)
             t0 = time.time()
             try:

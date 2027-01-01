@@ -1,10 +1,22 @@
 import json
 import os
+import sys
 import time
 from datetime import datetime
 
 import agent
 from agent import run_agent
+
+# Pick the model: python run_all.py gemma3:4b  (default is qwen3:8b)
+if len(sys.argv) > 1:
+    agent.MODEL = sys.argv[1]
+
+# Check the model can use tools before spending 30 minutes on it
+problem = agent.check_model()
+if problem:
+    print(f"Can't run {agent.MODEL}: {problem}")
+    sys.exit(1)
+print(f"Model: {agent.MODEL}")
 
 tasks = json.load(open("tasks/tasks.json", encoding="utf-8"))
 
