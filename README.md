@@ -66,9 +66,10 @@ How the 22 failures in v1 break down:
 |---|---|---|---|---|
 | qwen3:8b (v3) | 4 / 25 | 77 | 32 min | Uses the tools; fails mostly on wrong answers and running out of steps. |
 | deepseek-r1:8b | 0 / 25 | 0 | about 90 min | Ollama accepted the tools, but the model never called one. It wrote tool calls out as plain text (`{"tool": "file_read", ...}`, `head -n 1 data/...`), which the loop took as final answers. One task hung past the 10-minute timeout. |
-| gemma3:4b | not run | | | Result to be added. |
+| gemma3:4b | could not run | 0 | 0 | Refused at the pre-run check: Ollama replied "gemma3:4b does not support tools". The check saved a wasted half-hour run. |
 
 - **"Accepts tools" is not "can use tools".** The request with tools attached went through without an error, so the pre-run check passed. The first prompt cost Qwen about 530 to 600 tokens and DeepSeek about 180, for the same rules, question and tool cards. That suggests the tool descriptions never reached DeepSeek at all, with no warning. I have not confirmed this in Ollama's template.
+- **Three models, three kinds of failure to check for.** Gemma refused tools with a clear error (easy to catch). DeepSeek accepted them and then ignored them (only caught by reading the log). Qwen used them and was still wrong most of the time (caught by grading). A harness needs all three checks.
 - **Slower and wordier for nothing.** DeepSeek wrote 25,500 tokens out against Qwen's 7,500, and took almost three times as long, without a single correct answer.
 - **Not a fair verdict on DeepSeek.** The harness turns thinking off, and R1 is built to think first. Its tool support also depends on the Ollama version and the model's template. This shows what happens when you drop it into this agent as-is, not what it can do at its best.
 
