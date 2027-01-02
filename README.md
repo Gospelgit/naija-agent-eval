@@ -43,6 +43,8 @@ If the model replies with nothing at all, the harness asks again. If it replies 
 
 ## Results so far (qwen3:8b, one run each)
 
+To run another model: `python run_all.py deepseek-r1:8b`. The runner first checks the model accepts tools.
+
 | Run | Agent | Score | Notes |
 |---|---|---|---|
 | v0 | read_file + run_python | 3 / 25 | The crude oil file was missing in this run, and two maintenance answers were impossible (see Lessons). |
@@ -57,6 +59,18 @@ How the 22 failures in v1 break down:
 | Confident wrong answer | 11 | Averaged every year instead of 2024: 1.94 mb/d instead of 1.344 |
 | Ran out of steps or repeated itself | 7 | Found the right row on step 6, then hit the limit |
 | Wrongly said "not in the data" | 4 | Searched "11-3/4", but the report writes "11.750" |
+
+## Day 6: other local models (same 25 tasks, same agent)
+
+| Model | Score | Tool calls | Time | Notes |
+|---|---|---|---|---|
+| qwen3:8b (v3) | 4 / 25 | 77 | 32 min | Uses the tools; fails mostly on wrong answers and running out of steps. |
+| deepseek-r1:8b | 0 / 25 | 0 | about 90 min | Ollama accepted the tools, but the model never called one. It wrote tool calls out as plain text (`{"tool": "file_read", ...}`, `head -n 1 data/...`), which the loop took as final answers. One task hung past the 10-minute timeout. |
+| gemma3:4b | not run | | | Result to be added. |
+
+- **"Accepts tools" is not "can use tools".** The request with tools attached went through without an error, so the pre-run check passed. The first prompt cost Qwen about 530 to 600 tokens and DeepSeek about 180, for the same rules, question and tool cards. That suggests the tool descriptions never reached DeepSeek at all, with no warning. I have not confirmed this in Ollama's template.
+- **Slower and wordier for nothing.** DeepSeek wrote 25,500 tokens out against Qwen's 7,500, and took almost three times as long, without a single correct answer.
+- **Not a fair verdict on DeepSeek.** The harness turns thinking off, and R1 is built to think first. Its tool support also depends on the Ollama version and the model's template. This shows what happens when you drop it into this agent as-is, not what it can do at its best.
 
 ## Findings worth knowing
 
